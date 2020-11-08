@@ -88,3 +88,56 @@
 | hg log --keyword <text> | git log --grep <text> |
 | hg blame -r <rev> <file> | git blame <rev>^ -- <file> |
 | git diff --exclude folder/file.h | git diff -- . ":(exclude)folder/file.h" |
+
+
+### Git configuration sample file with useful aliases `~/.gitconfig`
+
+```
+[user]
+	name = MY Full Name
+	email = johndoo@samplesite.com
+[core]
+	editor = '/path/to/editor' -multiInst -nosession
+	autocrlf = true
+	pager = less --raw-control-chars
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[credential]
+	helper = manager
+[merge]
+	tool = kdiff3
+[diff]
+	guitool = winmerge
+[pull]
+	rebase = false
+[fetch]
+	prune = false
+[rebase]
+	autoStash = false
+[mergetool "kdiff3"]
+	path = /path/to/kdiff3
+[difftool "winmerge"]
+	path = /path/to/WinMerge/winmergeu
+	cmd = /path/to/WinMerge/winmergeu -e -u \"$LOCAL\" \"$REMOTE\"
+[alias]
+	ci = commit
+	st = status
+	co = checkout
+	br = branch
+	bra = branch -a
+	ls = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%C(cyan)	\\ [%cn]" --decorate
+	ll = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%C(cyan)\\ [%cn]" --decorate --numstat
+	glog = log --graph --all --decorate
+	glog2 = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%ae>%Creset' --abbrev-commit
+	diffs = diff --staged
+    	unstage = reset --soft HEAD^
+	rollback = reset HEAD~
+	purge = clean -fd
+	alias = ! git config --get-regexp ^alias\\. | sed -e s/^alias\\.// -e s/\\ /\\ =\\ /
+	out = !git fetch && git log FETCH_HEAD..
+	in = !git fetch && git log ..FETCH_HEAD
+```
