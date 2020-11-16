@@ -1,8 +1,8 @@
 |hg|git|
 |-|-|
 | hg cat -r <rev> some_file | git show <rev>:some_file |
-| hg clone http://hg.host.org/project.hg | git clone git://git.host.org/project.git |
-| hg clone -U http://hg.host.org/project.hg | git clone --bare git://git.host.org/project.git |
+| hg clone https://hg.host.org/project.hg | git clone https://git.host.org/project.git |
+| hg clone -U https://hg.host.org/project.hg | git clone --bare https://git.host.org/project.git |
 | hg diff | git diff HEAD |
 | hg diff -r A -r B | git diff A^..B |
 | hg status | git status |
@@ -10,21 +10,21 @@
 | hg manifest | git ls-tree -r --name-only --full-tree HEAD |
 | hg parents | git show --pretty=format:'%P' -s |
 | hg commit | git commit -a |
-| hg record | git add -p; git commit<br/># or, for a more detailed interface: <br/>git add -i; git commit |
+| hg record | git add -p; git commit<br/>_or, for a more detailed interface:_<br/>git add -i; git commit |
 | hg view | gitk, git gui |
 | hg help command | git help command |
 | ~/.hgrc | ~/.gitconfig |
 | .hg/hgrc | .git/config |
 | hg paths | git remote -v |
-| editing paths in .hg/hgrc | git remote add name url<br/># see "git help remote" for more info how to edit paths; alternatively, you can edit them by hand in .git/config too |
+| editing paths in .hg/hgrc | git remote add name url<br/>_see "git help remote" for more info how to edit paths_<br/>_alternatively, you can edit them by hand in .git/config too_ |
 | .hgignore | .gitignore |
 | .hg/hgrc [ui] ignore | .git/info/exclude |
-| hg add | "# (note, it adds _content_ to index; can work on a hunk-by-hunk basis with -p!)<br/>git add" |
+| hg add | _note, it adds "content" to index;<br/>can work on a hunk-by-hunk basis with -p!_<br/>git add |
 | hg rm | git rm |
 | hg push | git push |
 | hg pull | git fetch |
 | hg pull -u | git pull |
-| hg addremove | git add -A (or: git add .; git ls-files --deleted xargs git rm)<br/>-A adds everything in the working tree, including new and deleted files |
+| hg addremove | git add -A <br/>or<br/>git add .; git ls-files --deleted xargs git rm<br/>_-A adds everything in the working tree<br/> including new and deleted files_ |
 | hg revert -a | git reset --hard |
 | hg revert some_file | git checkout some_file |
 | hg revert -r <rev> <file> | git checkout <rev> -- <file> |
@@ -38,15 +38,12 @@
 | hg import some.patch | git am some.patch |
 | hg out | git fetch && git log origin/<branch>..HEAD<br/>git log @{push}.. (version nueva)<br/>git fetch && git log FETCH_HEAD..<branch> (MAL) |
 | hg in | git fetch && git log ..origin/master<br/>git fetch && git log master..FETCH_HEAD |
-| hg update tip | git checkout HEAD # or this: "git checkout master", or "git merge FETCH_HEAD", depending on what you did before this |
+| hg update tip | git checkout HEAD<br/>_or this:_<br/>"git checkout master"<br/>or<br/>git merge FETCH_HEAD<br/>_depending on what you did before this_ |
 | hg update -C | git checkout -f |
 | hg update some.branch | git checkout some.branch <br/># Note that "git branch some.branch" is not the same as this. |
 | hg up --date 2014-01-01 | git checkout \`git rev-list -n 1 --before="2014-01-01" master\` |
-| hg qimport | stg something (A separate patch manager extension is probably not necessary in git -- normal workflow combined with git rebase -i should cover your needs) |
 | hg qpush | (see hg qimport) |
 | hg qpop | (see hg qimport) |
-| hg qimport -r tip | ? |
-| hg qnew -f some.patch | ? |
 | hg resolve -a -m | git add -u |
 | hg root | git rev-parse --show-toplevel |
 | hg log -G (old way: hg glog) | git log --graph --all --decorate # or: git log --graph --all; |
@@ -57,11 +54,11 @@
 | hg backout | git revert |
 | hg backout <fichero> | git checkout HEAD~ -- <fichero><br/>lo deja como staged |
 | hg resolve -l | git diff --name-only --diff-filter=U |
-| Mostrar cambios del stage | git diff —staged |
+| Show staged diff | git diff —staged |
 | hg diff -r tip | git diff HEAD |
 | hg revert <file> ( staged ) | git reset HEAD -- <file><br/>git reset <file><br/>git restore --staged <file> |
 | hg commit -X file | git add -u<br/>git reset -- file |
-| hg diff -c rev | git diff rev~ rev |
+| # show changes of a given changeset<br/>hg diff -c rev | git diff rev~ rev |
 | hg rebase | Este metodo ramifica desde una rama origen y los commits pasan a ser de la NUEVA rama destino (faltaria probar que pasa con una rama existente). Curiosamente mantiene los SHA.<br/>git checkout -b newbranch # switch to a new branchgit branch -f master HEAD~3 # make master point to some older commit |
 | hg rebase | mover una rama completa sobre otra, y luego hacer un merge (lo del merge no esta tan claro)<br/>git checkout originBranch<br/>git rebase destBranch<br/>git checkout destBranch<br/>git merge originBranch |
 | (opcion B)<br/>hg rebase | git checkout <destbranch><br/># Bring the commits here<br/>git merge <srcbranch><br/>git checkout <srcbranch><br/># Move <srcbranch> back by N commits.<br/>git reset --keep HEAD~<N><br/>git checkout<destbranch><br/>The --keep option preserves any uncommitted changes that you might have in unrelated files, or aborts if those changes would have to be overwritten -- similarly to what git checkout does. If it aborts, git stash your changes and retry, or use --hard to lose the changes |
