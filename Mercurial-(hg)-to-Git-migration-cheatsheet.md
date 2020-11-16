@@ -1,7 +1,7 @@
 |hg|git|
 |-|-|
 | hg cat -r <rev> some_file | git show <rev>:some_file |
-| hg clone http://hg.host.org/project.hg | git clone git://git.host.org/sympy.git |
+| hg clone http://hg.host.org/project.hg | git clone git://git.host.org/project.git |
 | hg clone -U http://hg.host.org/project.hg | git clone --bare git://git.host.org/project.git |
 | hg diff | git diff HEAD |
 | hg diff -r A -r B | git diff A^..B |
@@ -11,7 +11,6 @@
 | hg parents | git show --pretty=format:'%P' -s |
 | hg commit | git commit -a |
 | hg record | git add -p; git commit<br/># or, for a more detailed interface: <br/>git add -i; git commit |
-| hg email -r tip | git send-email HEAD^ # or: git format-patch HEAD^ ; git send-email 0001-Add-whitespace.patch |
 | hg view | gitk, git gui |
 | hg help command | git help command |
 | ~/.hgrc | ~/.gitconfig |
